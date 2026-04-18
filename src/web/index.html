@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知心 - 你的赛博知心朋友</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 侧边栏 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">💫</div>
+          <h1>知心</h1>
+        </div>
+        <p class="tagline">你的赛博知心朋友</p>
+      </div>
+
+      <!-- 亲密度指示器 -->
+      <div class="intimacy-section">
+        <div class="intimacy-label">
+          <span>我们的亲密度</span>
+          <span id="intimacy-value">0</span>
+        </div>
+        <div class="intimacy-bar">
+          <div class="intimacy-fill" id="intimacy-fill" style="width: 0%"></div>
+        </div>
+        <p class="intimacy-desc" id="intimacy-desc">初次见面，让我们开始了解彼此吧</p>
+      </div>
+
+      <!-- 用户画像 -->
+      <div class="profile-section" id="profile-section">
+        <h3>我眼中的你</h3>
+        <div id="profile-content" class="profile-content">
+          <p class="empty-hint">聊几句之后，我就会开始了解你啦～</p>
+        </div>
+      </div>
+
+      <!-- 记忆 -->
+      <div class="memory-section" id="memory-section">
+        <h3>我们的记忆</h3>
+        <div id="memory-content" class="memory-content">
+          <p class="empty-hint">还没有共同记忆呢</p>
+        </div>
+      </div>
+
+      <!-- 设置 -->
+      <div class="settings-section">
+        <button id="clear-btn" class="btn-secondary" title="清除所有数据">
+          🗑️ 重新开始
+        </button>
+      </div>
+    </aside>
+
+    <!-- 主聊天区域 -->
+    <main class="chat-area">
+      <div class="chat-header">
+        <button id="sidebar-toggle" class="btn-icon">☰</button>
+        <div class="chat-title">
+          <span class="status-dot online"></span>
+          <span>知心</span>
+        </div>
+        <div class="emotion-indicator" id="emotion-indicator">
+          <span id="current-emotion">😊</span>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <div class="welcome-message">
+          <div class="welcome-icon">💫</div>
+          <h2>你好呀，我是知心</h2>
+          <p>我是你的赛博知心朋友，随时准备倾听你的心声。</p>
+          <p>和我聊聊吧，随着我们交流的增多，我会越来越懂你。</p>
+          <div class="quick-starters">
+            <button class="quick-btn" data-msg="今天心情不太好">今天心情不太好</button>
+            <button class="quick-btn" data-msg="我想聊聊最近的工作压力">聊聊工作压力</button>
+            <button class="quick-btn" data-msg="你觉得人生的意义是什么？">人生的意义</button>
+            <button class="quick-btn" data-msg="最近感觉很孤独">感觉很孤独</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="input-wrapper">
+          <textarea
+            id="message-input"
+            placeholder="说点什么吧..."
+            rows="1"
+            autofocus
+          ></textarea>
+          <button id="send-btn" class="send-btn" disabled>
+            <svg viewBox="0 0 24 24" width="20" height="20">
+              <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="input-hint" id="input-hint">按 Enter 发送，Shift+Enter 换行</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 通知 Toast -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
